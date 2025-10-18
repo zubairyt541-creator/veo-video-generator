@@ -1,0 +1,74 @@
+import streamlit as st
+
+# --- PAGE CONFIG ---
+st.set_page_config(page_title="Video Generator", page_icon="🎬", layout="wide")
+
+# --- CUSTOM CSS (Dark Theme) ---
+st.markdown("""
+    <style>
+    body {
+        background-color: #0d0d0d;
+        color: white;
+    }
+    .stTextInput, .stSelectbox, .stTextArea {
+        background-color: #1a1a1a !important;
+        color: white !important;
+    }
+    .stButton>button {
+        background-color: #262626;
+        color: white;
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        border: 1px solid #444;
+    }
+    .stButton>button:hover {
+        background-color: #333;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# --- HEADER ---
+st.title("🎬 Video Generator")
+st.caption("Generate video via Google Veo")
+
+# --- SIDEBAR ---
+st.sidebar.header("⚙️ Setting")
+
+api_key = st.sidebar.text_input("Masukkan Google API Key", type="password")
+
+prompt_text = st.sidebar.text_area("Masukkan Prompt", placeholder="Multi Prompt gunakan pemisah enter 1x")
+
+prompt_json = st.sidebar.checkbox("Prompt JSON")
+
+st.sidebar.write("### 🪄 Prompt Enchanter")
+col1, col2 = st.sidebar.columns(2)
+with col1:
+    st.button("✨ Enchant Prompt")
+with col2:
+    st.button("🧩 Enchant Prompt JSON")
+
+st.sidebar.file_uploader("Upload gambar (opsional, bisa banyak)", accept_multiple_files=True)
+
+model = st.sidebar.selectbox("Pilih Model", ["veo-3.0-generate-prompt", "veo-2.1", "veo-beta"])
+aspect = st.sidebar.selectbox("Pilih Aspect Ratio", ["16:9", "9:16", "1:1", "2.35:1"])
+
+# --- MAIN SECTION ---
+tabs = st.tabs(["Generator", "Clip Panjang", "Image Generator", "Storyboard"])
+
+with tabs[0]:
+    st.subheader("🎥 Generate Video")
+    st.info("Masukkan prompt dan tekan Generate Video untuk mulai.")
+    if st.button("Generate Video"):
+        if not api_key or not prompt_text:
+            st.error("Masukkan API Key dan Prompt terlebih dahulu.")
+        else:
+            st.success("✅ Video sedang diproses (simulasi)...")
+
+with tabs[1]:
+    st.write("💡 Fitur Clip Panjang coming soon...")
+
+with tabs[2]:
+    st.write("🖼️ Fitur Image Generator coming soon...")
+
+with tabs[3]:
+    st.write("📜 Fitur Storyboard coming soon...")
